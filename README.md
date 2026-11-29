@@ -129,7 +129,7 @@ sudo shopflow telegram remove-user dewi          # hapus lewat alias atau ID
 - Pengguna terakhir tidak bisa dihapus. Tambahkan penggantinya dulu.
 - Orang yang baru ditambahkan harus membuka chat pribadi dengan bot dan menekan **Start**.
 
-Perintah ini ada mulai rilis setelah v0.1.9. Cek dengan `sudo shopflow update --check`. Di versi yang lebih lama, jalankan ulang `sudo shopflow telegram set-token`, tempel token yang sama (dari BotFather: `/mybots`, pilih bot, **API Token**), lalu tulis daftar ID lengkap yang baru. Daftar itu menimpa yang lama.
+Perintah ini ada mulai v0.1.10. Cek versi terpasang dengan `shopflow version`, dan perbarui dengan `sudo shopflow update`. Di v0.1.9 atau yang lebih lama, jalankan ulang `sudo shopflow telegram set-token`, tempel token yang sama (dari BotFather: `/mybots`, pilih bot, **API Token**), lalu tulis daftar ID lengkap yang baru. Daftar itu menimpa yang lama.
 
 ### 7. Uji bot
 
@@ -223,7 +223,7 @@ Perintahnya: `shopflow license status`, `shopflow license fingerprint`, dan `sho
 | `shopflow backup create\|list\|verify\|restore` | cadangan dan pemulihan |
 | `shopflow storage set <folder>` | pindah folder penyimpanan |
 | `shopflow telegram set-token` | pasang bot Telegram |
-| `shopflow telegram add-user\|remove-user\|list-users` | kelola pengguna bot (rilis setelah v0.1.9) |
+| `shopflow telegram add-user\|remove-user\|list-users` | kelola pengguna bot (mulai v0.1.10) |
 | `shopflow uninstall [--purge]` | lepas ShopFlow; `--purge` juga menghapus database |
 
 Panduan lengkapnya ada di dokumentasi operator di repo sumber.
