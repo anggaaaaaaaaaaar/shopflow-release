@@ -117,14 +117,19 @@ Token disimpan sebagai berkas rahasia di `/opt/shopflow/secrets/telegram_token`,
 
 ### Menambah atau menghapus pengguna Telegram
 
-Bot mendukung banyak ID sekaligus. Saat ini cara mengubah daftarnya adalah menjalankan ulang perintah yang sama:
+Bot mendukung banyak ID sekaligus. Perintah di bawah hanya mengubah daftar ID, tidak meminta token, dan menyalakan ulang layanan sendiri:
 
-1. Minta ID Telegram orang yang akan ditambahkan (langkah 5 di atas).
-2. Jalankan `sudo shopflow telegram set-token`.
-3. Di `Token bot dari BotFather`, tempel token yang sama. Perintah ini selalu meminta token lagi dan menolak isian kosong. Kalau token tidak tercatat, ambil dari BotFather (`/mybots`, pilih bot, **API Token**) atau dari berkas rahasia: `sudo cat /opt/shopflow/secrets/telegram_token`.
-4. Di `ID pengguna Telegram yang diizinkan`, tulis daftar **lengkap yang baru**, pisahkan dengan spasi, misalnya `123456789 987654321`. Daftar ini menimpa yang lama, jadi ID yang tidak ditulis ikut dicabut.
+```sh
+sudo shopflow telegram add-user 987654321 dewi   # alias (label) boleh dikosongkan
+sudo shopflow telegram list-users                # tampilkan ID dan alias
+sudo shopflow telegram remove-user dewi          # hapus lewat alias atau ID
+```
 
-Layanan dinyalakan ulang otomatis dan daftar baru langsung berlaku. Untuk menghapus seseorang, jalankan hal yang sama tanpa ID-nya. Orang yang baru ditambahkan harus membuka chat pribadi dengan bot dan menekan **Start**; bot tidak bisa memulai percakapan dengan orang yang belum pernah menulis padanya. Daftar ID tidak boleh kosong.
+- ID berupa angka (langkah 5). Alias diawali huruf, maksimal 32 karakter, hanya huruf, angka, titik, garis bawah, dan tanda hubung, dan tidak boleh kembar. Alias hanya label supaya Anda ingat siapa pemilik ID itu.
+- Pengguna terakhir tidak bisa dihapus. Tambahkan penggantinya dulu.
+- Orang yang baru ditambahkan harus membuka chat pribadi dengan bot dan menekan **Start**.
+
+Perintah ini ada mulai rilis setelah v0.1.9. Cek dengan `sudo shopflow update --check`. Di versi yang lebih lama, jalankan ulang `sudo shopflow telegram set-token`, tempel token yang sama (dari BotFather: `/mybots`, pilih bot, **API Token**), lalu tulis daftar ID lengkap yang baru. Daftar itu menimpa yang lama.
 
 ### 7. Uji bot
 
@@ -218,6 +223,7 @@ Perintahnya: `shopflow license status`, `shopflow license fingerprint`, dan `sho
 | `shopflow backup create\|list\|verify\|restore` | cadangan dan pemulihan |
 | `shopflow storage set <folder>` | pindah folder penyimpanan |
 | `shopflow telegram set-token` | pasang bot Telegram |
+| `shopflow telegram add-user\|remove-user\|list-users` | kelola pengguna bot (rilis setelah v0.1.9) |
 | `shopflow uninstall [--purge]` | lepas ShopFlow; `--purge` juga menghapus database |
 
 Panduan lengkapnya ada di dokumentasi operator di repo sumber.
