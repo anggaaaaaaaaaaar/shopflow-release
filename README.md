@@ -115,7 +115,16 @@ Perintah ini menanyakan dua hal:
 
 Token disimpan sebagai berkas rahasia di `/opt/shopflow/secrets/telegram_token`, daftar ID di `/opt/shopflow/.env` (`SHOPFLOW_TELEGRAM_ALLOWED_IDS`), lalu layanan dinyalakan ulang. Kalau selesai, muncul `Bot aktif.`. Daftar ID tidak boleh kosong; perintah ini menolak kalau Anda mengosongkannya, karena bot tanpa daftar tidak melayani siapa pun.
 
-Untuk menambah atau mengganti orang yang diizinkan, jalankan perintah yang sama lagi dengan daftar ID lengkap yang baru. Perintah ini menimpa isi sebelumnya.
+### Menambah atau menghapus pengguna Telegram
+
+Bot mendukung banyak ID sekaligus. Saat ini cara mengubah daftarnya adalah menjalankan ulang perintah yang sama:
+
+1. Minta ID Telegram orang yang akan ditambahkan (langkah 5 di atas).
+2. Jalankan `sudo shopflow telegram set-token`.
+3. Di `Token bot dari BotFather`, tempel token yang sama. Perintah ini selalu meminta token lagi dan menolak isian kosong. Kalau token tidak tercatat, ambil dari BotFather (`/mybots`, pilih bot, **API Token**) atau dari berkas rahasia: `sudo cat /opt/shopflow/secrets/telegram_token`.
+4. Di `ID pengguna Telegram yang diizinkan`, tulis daftar **lengkap yang baru**, pisahkan dengan spasi, misalnya `123456789 987654321`. Daftar ini menimpa yang lama, jadi ID yang tidak ditulis ikut dicabut.
+
+Layanan dinyalakan ulang otomatis dan daftar baru langsung berlaku. Untuk menghapus seseorang, jalankan hal yang sama tanpa ID-nya. Orang yang baru ditambahkan harus membuka chat pribadi dengan bot dan menekan **Start**; bot tidak bisa memulai percakapan dengan orang yang belum pernah menulis padanya. Daftar ID tidak boleh kosong.
 
 ### 7. Uji bot
 
